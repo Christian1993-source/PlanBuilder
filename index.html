@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plan Builder</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand-block">
+          <p class="eyebrow">Plan Builder</p>
+          <h1>Modelos con entrada única</h1>
+          <p class="lead">
+            Selecciona el modelo, pega o escribe el formato en un solo cuadro y
+            la plataforma lo ubica automáticamente dentro de las tablas.
+          </p>
+        </div>
+
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <h2>Modelo</h2>
+            <p>Cada plantilla mantiene la estructura del documento base.</p>
+          </div>
+          <div id="template-selector" class="template-selector"></div>
+        </section>
+
+        <section class="sidebar-section action-stack">
+          <button id="copy-template" type="button">Copiar formato</button>
+          <button id="reset-template" type="button">Plan en blanco</button>
+          <button id="copy-chatgpt-prompt" type="button" class="primary">
+            Copiar instrucciones ChatGPT
+          </button>
+          <button id="download-pdf" type="button" class="accent">
+            Descargar PDF
+          </button>
+          <button id="download-word" type="button">Descargar Word</button>
+        </section>
+
+        <p id="status-message" class="status-message" aria-live="polite"></p>
+      </aside>
+
+      <section class="workspace">
+        <div class="editor-column">
+          <div class="workspace-header">
+            <div>
+              <p class="workspace-label">Formato</p>
+              <h2 id="editor-title">Plan Semanal Regular</h2>
+            </div>
+            <p id="editor-description" class="workspace-copy"></p>
+          </div>
+
+          <label class="input-label" for="plan-input">Pega o escribe el plan aquí</label>
+          <div class="editor-inline-actions">
+            <button id="clear-all" type="button">Borrar todo completo</button>
+          </div>
+          <textarea id="plan-input" spellcheck="false"></textarea>
+
+          <div class="helper-box">
+            <p>
+              Antes de pegar el prompt en ChatGPT, escribe solo la información
+              básica del plan: materia, tema, unidad, grado, nombre del
+              maestro y semana.
+            </p>
+            <p>
+              Después pega el prompt de abajo y pídele que
+              <strong>siga la estructura exacta</strong> del formato.
+            </p>
+            <p>
+              Cuando copies el resultado aquí, usa <code>CLAVE: valor</code>
+              para campos cortos, <code>[CAMPO]</code> ...
+              <code>[/CAMPO]</code> para contenido largo y <code>|</code> en
+              listas múltiples.
+            </p>
+          </div>
+
+          <div class="instruction-box">
+            <div class="instruction-head">
+              <strong>Instrucciones para ChatGPT</strong>
+              <button id="copy-chatgpt-template" type="button">Copiar prompt + formato</button>
+            </div>
+            <pre id="chatgpt-instructions"></pre>
+          </div>
+        </div>
+
+        <div class="preview-column">
+          <div class="workspace-header preview-header">
+            <div>
+              <p class="workspace-label">Vista previa</p>
+              <h2 id="preview-title">Documento listo</h2>
+            </div>
+            <p id="preview-meta" class="workspace-copy"></p>
+          </div>
+          <div id="preview-pages" class="preview-pages"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
